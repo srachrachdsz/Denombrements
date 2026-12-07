@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Denombrements
 {
@@ -10,64 +6,168 @@ namespace Denombrements
     {
         static void Main(string[] args)
         {
-            int c = 1;
-            while (c != 0)
+            int choixMenu = 1, nombreTotal = 0, nombreSousEnsemble = 0;
+            while (choixMenu != 0)
             {
+                // Affichage du menu
                 Console.WriteLine("Permutation ...................... 1");
                 Console.WriteLine("Arrangement ...................... 2");
                 Console.WriteLine("Combinaison ...................... 3");
                 Console.WriteLine("Quitter .......................... 0");
+                Console.WriteLine();
                 Console.Write("Choix :                            ");
-                c = int.Parse(Console.ReadLine());
 
-                if (c == 0) { Environment.Exit(0); }
-
-                if (c == 1)
+                // Contrôle du choix du menu
+                try
                 {
-                    Console.Write("nombre total d'éléments à gérer = "); // le nombre d'éléments à gérer
-                    int n = int.Parse(Console.ReadLine()); // saisir le nombre
-                                                           // calcul de r
-                    long r = 1;
-                    for (int k = 1; k <= n; k++)
-                        r *= k;
-                    Console.WriteLine(n + "! = " + r);
+                    choixMenu = int.Parse(Console.ReadLine());
                 }
-                else
+                catch (FormatException)
                 {
-                    if (c == 2)
+                    Console.WriteLine();
+                    Console.WriteLine("Veuillez saisir un nombre correspondant aux quatre propositions !");
+                    Console.WriteLine();
+                    continue;
+                }
+
+                if (choixMenu == 1 || choixMenu == 2 || choixMenu == 3)
+                {
+                    bool saisieTotalValide = false;
+
+                    while (saisieTotalValide == false)
                     {
-                        Console.Write("nombre total d'éléments à gérer = "); // le nombre d'éléments à gérer
-                        int t = int.Parse(Console.ReadLine()); // saisir le nombre
-                        Console.Write("nombre d'éléments dans le sous ensemble = "); // le sous ensemble
-                        int n = int.Parse(Console.ReadLine()); // saisir le nombre
-                        // calcul de r
-                        long r = 1;
-                        for (int k = (t - n + 1); k <= t; k++)
-                            r *= k;
-                        //Console.WriteLine("résultat = " + (r1 / r2));
-                        Console.WriteLine("A(" + t + "/" + n + ") = " + r);
+                        Console.WriteLine();
+
+                        // Saisie du nombre d'éléments à gérer
+                        Console.Write("Nombre total d'éléments à gérer = ");
+
+                        try
+                        {
+                            // Contrôle du nombre d'éléments à gérer
+                            nombreTotal = int.Parse(Console.ReadLine());
+
+                            if (nombreTotal < 0)
+                            {
+                                // Message d'erreur si le nombre est négatif
+                                Console.WriteLine();
+                                Console.WriteLine("Veuillez saisir un entier positif ou nul !");
+                            }
+                            else
+                            {
+                                saisieTotalValide = true;
+                            }
+                        }
+                        catch (FormatException)
+                        {
+                            // Message d'erreur en cas de format incorrect
+                            Console.WriteLine();
+                            Console.WriteLine("Veuillez saisir un nombre entier !");
+                        }
                     }
-                    else
+                }
+
+                if (choixMenu == 2 || choixMenu == 3)
+                {
+                    bool saisieSousEnsembleValide = false;
+
+                    while (saisieSousEnsembleValide == false)
                     {
-                        Console.Write("nombre total d'éléments à gérer = "); // le nombre d'éléments à gérer
-                        int t = int.Parse(Console.ReadLine()); // saisir le nombre
-                        Console.Write("nombre d'éléments dans le sous ensemble = "); // le sous ensemble
-                        int n = int.Parse(Console.ReadLine()); // saisir le nombre
-                        // calcul de r1
-                        long r1 = 1;
-                        for (int k = (t - n + 1); k <= t; k++)
-                            r1 *= k;
-                        // calcul de r2
-                        long r2 = 1;
-                        for (int k = 1; k <= n; k++)
-                            r2 *= k;
-                        // calcul de r3
-                        //Console.WriteLine("résultat = " + (r1 / r2));
-                        Console.WriteLine("C(" + t + "/" + n + ") = " + (r1 / r2));
+                        Console.WriteLine();
+
+                        // Saisie du sous-ensemble
+                        Console.Write("Nombre d'éléments dans le sous-ensemble = ");
+
+                        try
+                        {
+                            // Contrôle du sous-ensemble
+                            nombreSousEnsemble = int.Parse(Console.ReadLine());
+
+                            if (nombreSousEnsemble > nombreTotal || nombreSousEnsemble < 0)
+                            {
+                                Console.WriteLine();
+                                Console.WriteLine("Veuillez saisir un entier compris entre 0 et " + nombreTotal + " !");
+                            }
+                            else
+                            {
+                                saisieSousEnsembleValide = true;
+                            }
+                        }
+                        catch (FormatException)
+                        {
+                            Console.WriteLine();
+                            Console.WriteLine("Veuillez saisir un nombre entier !");
+                        }
                     }
+                }
+
+                switch (choixMenu)
+                {
+                    case 0:
+                        break;
+                    case 1:
+                        {
+                            // Calcul de la permutation
+                            long resultatPermutation = 1;
+                            for (int k = 1; k <= nombreTotal; k++)
+                            {
+                                resultatPermutation *= k;
+                            }
+
+                            // Affichage du résultat de la permutation
+                            Console.WriteLine();
+                            Console.WriteLine(nombreTotal + "! = " + resultatPermutation);
+                            Console.WriteLine();
+                            break;
+                        }
+                    case 2:
+                        {
+                            // Calcul de l'arrangement
+                            long resultatArrangement = 1;
+                            for (int k = (nombreTotal - nombreSousEnsemble + 1); k <= nombreTotal; k++)
+                            {
+                                resultatArrangement *= k;
+                            }
+
+                            // Affichage du résultat de l'arrangement
+                            Console.WriteLine();
+                            Console.WriteLine("A(" + nombreTotal + "/" + nombreSousEnsemble + ") = " + resultatArrangement);
+                            Console.WriteLine();
+                            break;
+                        }
+                    case 3:
+                        {
+                            // Calcul du numérateur de la combinaison
+                            long numerateurCombinaison = 1;
+                            for (int k = (nombreTotal - nombreSousEnsemble + 1); k <= nombreTotal; k++)
+                            {
+                                numerateurCombinaison *= k;
+                            }
+
+                            // Calcul du dénominateur de la combinaison
+                            long denominateurCombinaison = 1;
+                            for (int k = 1; k <= nombreSousEnsemble; k++)
+                            {
+                                denominateurCombinaison *= k;
+                            }
+
+                            // Calcul du résultat de la combinaison
+                            long resultatCombinaison = numerateurCombinaison / denominateurCombinaison;
+
+                            // Affichage du résultat de la combinaison
+                            Console.WriteLine();
+                            Console.WriteLine("C(" + nombreTotal + "/" + nombreSousEnsemble + ") = " + resultatCombinaison);
+                            Console.WriteLine();
+                            break;
+                        }
+                    default:
+                        {
+                            Console.WriteLine();
+                            Console.WriteLine("Veuillez saisir un nombre correspondant aux quatre propositions !");
+                            Console.WriteLine();
+                            break;
+                        }
                 }
             }
-            Console.ReadLine();
         }
     }
 }
